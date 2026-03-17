@@ -6,7 +6,8 @@ from torch.nn import CrossEntropyLoss
 from torch.optim import Optimizer
 from torch.optim.lr_scheduler import LRScheduler
 from torch.utils.data import DataLoader
-from NeuralNetwork import NeuralNetwork
+
+from Models.NeuralNetwork import NeuralNetwork
 
 LR = 1e-3
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
@@ -32,7 +33,7 @@ def plot_stats_after_training():
     ax_acc = ax_top.twinx()
     ax_acc.plot(epochs, acc_list, 'g--', label='Val Acc')
     ax_acc.set_ylabel('Accuracy')
-    ax_acc.set_ylim(0.7, 1.0)
+    ax_acc.set_ylim(0.4, 1.0)
 
     lines_1, labels_1 = ax_top.get_legend_handles_labels()
     lines_2, labels_2 = ax_acc.get_legend_handles_labels()
@@ -44,6 +45,7 @@ def plot_stats_after_training():
     ax_bot.ticklabel_format(style='scientific', axis='y', scilimits=(0, 0))
 
     plt.tight_layout()
+    plt.savefig('./plots/training_curves.png')
     plt.show()
 
 @torch.no_grad()
